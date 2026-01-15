@@ -1,0 +1,394 @@
+/* ================================
+   TICKET COMPONENTS STYLES
+   ================================ */
+
+/* QR CODE DISPLAY */
+.qr-code-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.qr-code-container {
+  position: relative;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.qr-code-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.qr-code-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.95);
+  gap: 12px;
+}
+
+.qr-code-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px;
+  color: #e53e3e;
+}
+
+.qr-code-data {
+  text-align: center;
+}
+
+.qr-code-label {
+  font-size: 12px;
+  color: #718096;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.qr-code-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+  background: #f7fafc;
+  padding: 12px 24px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.qr-code-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-qr-action {
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.btn-qr-action:hover:not(:disabled) {
+  background: #5568d3;
+  transform: translateY(-2px);
+}
+
+.btn-qr-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qr-code-instructions {
+  max-width: 400px;
+  padding: 16px;
+  background: #fffaf0;
+  border: 1px solid #fbd38d;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #744210;
+  line-height: 1.6;
+}
+
+.qr-code-instructions code {
+  background: rgba(237, 137, 54, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* TICKET CARD */
+.ticket-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.ticket-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.ticket-card-expanded {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ticket-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.ticket-card-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ticket-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-active {
+  background: rgba(72, 187, 120, 0.2);
+  color: #22543d;
+}
+
+.status-used {
+  background: rgba(49, 151, 149, 0.2);
+  color: #234e52;
+}
+
+.status-expired {
+  background: rgba(229, 62, 62, 0.2);
+  color: #742a2a;
+}
+
+.status-cancelled {
+  background: rgba(160, 174, 192, 0.2);
+  color: #2d3748;
+}
+
+.status-pending {
+  background: rgba(237, 137, 54, 0.2);
+  color: #7c2d12;
+}
+
+.ticket-card-body {
+  padding: 24px;
+}
+
+.ticket-event-info {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 2px dashed #e2e8f0;
+}
+
+.ticket-event-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ticket-event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket-event-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-event-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.ticket-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+.ticket-detail-row svg {
+  color: #667eea;
+  flex-shrink: 0;
+}
+
+.ticket-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ticket-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ticket-info-label {
+  font-size: 12px;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ticket-info-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.ticket-qr-section {
+  padding: 24px;
+  background: #f7fafc;
+  border-radius: 12px;
+  margin-top: 24px;
+  animation: slideDown 0.3s ease-out;
+}
+
+.ticket-qr-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.ticket-qr-header h4 {
+  font-size: 18px;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.ticket-qr-header p {
+  font-size: 13px;
+  color: #718096;
+}
+
+.ticket-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  background: #f7fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-ticket-primary {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s;
+}
+
+.btn-ticket-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-ticket-secondary {
+  padding: 12px 20px;
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.btn-ticket-secondary:hover {
+  background: #667eea;
+  color: white;
+}
+
+.ticket-warning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #fffaf0;
+  border: 1px solid #fbd38d;
+  border-radius: 8px;
+  margin-top: 16px;
+  color: #744210;
+  font-size: 14px;
+}
+
+.ticket-warning svg {
+  flex-shrink: 0;
+  color: #ed8936;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .ticket-event-info {
+    flex-direction: column;
+  }
+
+  .ticket-event-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .ticket-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-card-actions {
+    flex-direction: column;
+  }
+
+  .btn-ticket-primary,
+  .btn-ticket-secondary {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .qr-code-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-qr-action {
+    width: 100%;
+    justify-content: center;
+  }
+}
